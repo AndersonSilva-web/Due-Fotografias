@@ -1,0 +1,201 @@
+/* 1. Reset e Configurações Globais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif; /* Fonte um pouco mais moderna que Arial pura */
+}
+
+html {
+    scroll-behavior: smooth; /* Deslize suave ao clicar nos links do menu */
+}
+
+body {
+    background-color: #000;
+    color: white;
+    line-height: 1.6;
+}
+
+/* 2. Cabeçalho (Header) */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%; /* % é melhor para telas diferentes */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent);
+    z-index: 1000;
+}
+
+header h1 {
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav li {
+    margin-left: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #d4af37; /* Um tom dourado combina com fotografia de casamentos */
+}
+
+/* 3. Seção Hero (Destaque) */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("foto.png");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-text {
+    text-align: center;
+    color: white;
+    background: rgba(0, 0, 0, 0.4); /* Fundo semi-transparente para dar leitura */
+    
+    /* --- Adicionando a Borda --- */
+    border: 2px solid #fff;       /* Borda branca de 2px */
+    padding: 30px 50px;           /* Espaço entre o texto e a borda */
+    border-radius: 0px;           /* 0 para bordas retas (mais chique) ou 10px para arredondadas */
+    
+    max-width: 80%;               /* Impede que a caixa ocupe a tela toda */
+}
+
+.hero-text h2 {
+    /* --- Ajustando o Tamanho da Letra --- */
+    font-size: 24px;              /* Tamanho menor e mais discreto */
+    font-weight: 300;             /* Deixa a letra mais fina/elegante */
+    text-transform: uppercase;    /* Letras maiúsculas (opcional, fica bom para fotografia) */
+    letter-spacing: 3px;          /* Espaçamento entre as letras */
+    margin: 0;                    /* Remove margens extras */
+}
+
+/* Estilo do Botão Principal */
+.btn-contrate {
+    display: inline-block;
+    padding: 12px 35px;
+    background: #fff;
+    color: #000;
+    text-decoration: none;
+    border-radius: 50px; /* Bordas arredondadas ficam mais elegantes */
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.btn-contrate:hover {
+    background: #d4af37;
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+/* 4. Portfólio e Galeria */
+.portfolio, .sobre, .contato {
+    padding: 80px 5%;
+    text-align: center;
+}
+
+.portfolio {
+    background: #0a0a0a;
+}
+
+.portfolio h2 {
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+}
+
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 15px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.galeria img {
+    width: 100%;
+    aspect-ratio: 3 / 2; /* Formato padrão de fotografia profissional */
+    object-fit: cover;
+    border-radius: 5px;
+    transition: 0.5s ease;
+    filter: grayscale(30%); /* Efeito artístico leve */
+}
+
+.galeria img:hover {
+    transform: scale(1.02);
+    filter: grayscale(0%);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* 5. Seção Sobre e Contato */
+.sobre p {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    color: #ccc;
+}
+
+/* 6. Footer */
+footer {
+    padding: 50px 20px;
+    background: #000;
+    border-top: 1px solid #222;
+    text-align: center;
+}
+
+/* 7. Botão Flutuante do WhatsApp */
+.whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25d366;
+    color: #fff;
+    padding: 15px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    z-index: 1000;
+    transition: 0.3s;
+}
+
+.whatsapp-float:hover {
+    background-color: #128c7e;
+    transform: scale(1.05);
+}
+
+/* 8. Responsividade para Celulares */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        padding: 20px;
+    }
+    
+    nav ul {
+        margin-top: 15px;
+    }
+    
+    nav li {
+        margin: 0 10px;
+    }
+}
